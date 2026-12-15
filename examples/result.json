@@ -1,0 +1,14 @@
+{
+  "status": "documented_good",
+  "protocol_id": "demo-001",
+  "n": 30,
+  "successes": 30,
+  "critical_failures": 0,
+  "observed_success_rate": 1.0,
+  "wilson_95_lower": 0.886482908609522,
+  "reasons": [],
+  "protocol_sha256": "81f6597a5621e97a960847ca5d0278e9e5c0b0a356fd514bd8fa08442b5af383",
+  "evidence_sha256": "e393a1b5e8cecd5538733541f8b758c9d099679f501e8cb02b2f64c65b2a6ae5",
+  "scope": "Exact completion on synthetic tasks",
+  "note": "No general certification outside defined scope"
+}

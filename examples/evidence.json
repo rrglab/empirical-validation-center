@@ -1,0 +1,158 @@
+{
+  "protocol_hash": "81f6597a5621e97a960847ca5d0278e9e5c0b0a356fd514bd8fa08442b5af383",
+  "independent_evaluator": "synthetic demo evaluator",
+  "data_provenance": "generated examples, not real measurements",
+  "conflicts_disclosed": true,
+  "observations": [
+    {
+      "id": "case-000",
+      "success": true,
+      "critical_failure": false
+    },
+    {
+      "id": "case-001",
+      "success": true,
+      "critical_failure": false
+    },
+    {
+      "id": "case-002",
+      "success": true,
+      "critical_failure": false
+    },
+    {
+      "id": "case-003",
+      "success": true,
+      "critical_failure": false
+    },
+    {
+      "id": "case-004",
+      "success": true,
+      "critical_failure": false
+    },
+    {
+      "id": "case-005",
+      "success": true,
+      "critical_failure": false
+    },
+    {
+      "id": "case-006",
+      "success": true,
+      "critical_failure": false
+    },
+    {
+      "id": "case-007",
+      "success": true,
+      "critical_failure": false
+    },
+    {
+      "id": "case-008",
+      "success": true,
+      "critical_failure": false
+    },
+    {
+      "id": "case-009",
+      "success": true,
+      "critical_failure": false
+    },
+    {
+      "id": "case-010",
+      "success": true,
+      "critical_failure": false
+    },
+    {
+      "id": "case-011",
+      "success": true,
+      "critical_failure": false
+    },
+    {
+      "id": "case-012",
+      "success": true,
+      "critical_failure": false
+    },
+    {
+      "id": "case-013",
+      "success": true,
+      "critical_failure": false
+    },
+    {
+      "id": "case-014",
+      "success": true,
+      "critical_failure": false
+    },
+    {
+      "id": "case-015",
+      "success": true,
+      "critical_failure": false
+    },
+    {
+      "id": "case-016",
+      "success": true,
+      "critical_failure": false
+    },
+    {
+      "id": "case-017",
+      "success": true,
+      "critical_failure": false
+    },
+    {
+      "id": "case-018",
+      "success": true,
+      "critical_failure": false
+    },
+    {
+      "id": "case-019",
+      "success": true,
+      "critical_failure": false
+    },
+    {
+      "id": "case-020",
+      "success": true,
+      "critical_failure": false
+    },
+    {
+      "id": "case-021",
+      "success": true,
+      "critical_failure": false
+    },
+    {
+      "id": "case-022",
+      "success": true,
+      "critical_failure": false
+    },
+    {
+      "id": "case-023",
+      "success": true,
+      "critical_failure": false
+    },
+    {
+      "id": "case-024",
+      "success": true,
+      "critical_failure": false
+    },
+    {
+      "id": "case-025",
+      "success": true,
+      "critical_failure": false
+    },
+    {
+      "id": "case-026",
+      "success": true,
+      "critical_failure": false
+    },
+    {
+      "id": "case-027",
+      "success": true,
+      "critical_failure": false
+    },
+    {
+      "id": "case-028",
+      "success": true,
+      "critical_failure": false
+    },
+    {
+      "id": "case-029",
+      "success": true,
+      "critical_failure": false
+    }
+  ]
+}

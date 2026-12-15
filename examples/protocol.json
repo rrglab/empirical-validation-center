@@ -1,0 +1,7 @@
+{
+  "protocol_id": "demo-001",
+  "outcome": "Exact completion on synthetic tasks",
+  "min_success_rate": 0.8,
+  "min_samples": 20,
+  "max_critical_failures": 0
+}
