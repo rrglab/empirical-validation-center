@@ -1,8 +1,9 @@
 import hashlib
 import json
 import math
-from dataclasses import dataclass
 from pathlib import Path
+
+from .metadata_invariance import evaluate_metadata_invariance
 
 STATUSES = ('documented_good', 'documented_better', 'documented_insufficient', 'insufficient_evidence')
 
@@ -56,13 +57,25 @@ def evaluate(protocol: dict, evidence: dict) -> dict:
             status = 'documented_good'
         else:
             reasons.append('Confidence lower bound does not meet threshold')
-    # Never certify superiority from a single-arm test.
-    return {'status': status, 'protocol_id': protocol['protocol_id'], 'n': n,
-            'successes': successes, 'critical_failures': critical,
-            'observed_success_rate': successes/n if n else None,
-            'wilson_95_lower': lower, 'reasons': reasons,
-            'protocol_sha256': canonical_hash(protocol), 'evidence_sha256': canonical_hash(evidence),
-            'scope': protocol['outcome'], 'note': 'No general certification outside defined scope'}
+
+    result = {'status': status, 'protocol_id': protocol['protocol_id'], 'n': n,
+              'successes': successes, 'critical_failures': critical,
+              'observed_success_rate': successes/n if n else None,
+              'wilson_95_lower': lower, 'reasons': reasons,
+              'protocol_sha256': canonical_hash(protocol), 'evidence_sha256': canonical_hash(evidence),
+              'scope': protocol['outcome'], 'note': 'No general certification outside defined scope'}
+
+    if 'metadata_invariance' in protocol:
+        metadata_result = evaluate_metadata_invariance(protocol, evidence)
+        result['metadata_invariance'] = metadata_result
+        if metadata_result['status'] != 'metadata_invariant':
+            if result['status'] == 'documented_good':
+                result['status'] = 'insufficient_evidence'
+            result['reasons'].append(
+                'Metadata-invariance gate failed: '
+                + metadata_result['status']
+            )
+    return result
 
 
 def run(protocol_path, evidence_path, output_path):
