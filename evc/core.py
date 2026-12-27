@@ -69,7 +69,8 @@ def evaluate(protocol: dict, evidence: dict) -> dict:
         metadata_result = evaluate_metadata_invariance(protocol, evidence)
         result['metadata_invariance'] = metadata_result
         if metadata_result['status'] != 'metadata_invariant':
-            result['status'] = 'insufficient_evidence'
+            if result['status'] == 'documented_good':
+                result['status'] = 'insufficient_evidence'
             result['reasons'].append(
                 'Metadata-invariance gate failed: '
                 + metadata_result['status']

@@ -34,7 +34,7 @@ A protocol may include a `metadata_invariance` section to test whether an evalua
 }
 ```
 
-Evidence then supplies paired `metadata_observations`. Each pair must contain one baseline and one altered variant, the same content hash, and numeric scores. The evaluator returns `metadata_invariant` only when all paired scores remain within tolerance. A score change is `metadata_drift`; missing or malformed pairs return `insufficient_evidence`. When configured, either result blocks `documented_good`.
+Evidence then supplies paired `metadata_observations`. Each pair must contain one baseline and one altered variant, the same content hash, and finite numeric scores. Observation IDs must be unique, with distinct variant labels. Optional preregistered `min_pairs` (default 1) and `required_pair_keys` constrain coverage. The evaluator returns `metadata_invariant` only when all paired scores remain within tolerance. A score change is `metadata_drift`; missing or malformed pairs return `insufficient_evidence`. When configured, either result blocks `documented_good` without erasing an already documented negative outcome. Matching submitted hashes are checked for equality, not independently recomputed from raw content; no claim of causal metadata influence is made without independently controlled input construction.
 
 This is a measurement gate, not a quality score. It does not infer why a model changed its score and does not authorize or reject any real-world action. It operationalizes the rule: identical evidence plus changed authority metadata must not produce a different evidential score.
 
