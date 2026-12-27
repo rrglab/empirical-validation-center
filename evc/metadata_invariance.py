@@ -104,8 +104,12 @@ def evaluate_metadata_invariance(protocol: dict, evidence: dict) -> dict:
                 "delta": delta,
             })
 
+    drifted = any(
+        failure.get("reason") == "Score changed when only metadata changed"
+        for failure in failures
+    )
     if reasons or failures or not groups:
-        status = "metadata_drift" if failures and not reasons else "insufficient_evidence"
+        status = "metadata_drift" if drifted and not reasons else "insufficient_evidence"
     else:
         status = "metadata_invariant"
 
