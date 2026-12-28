@@ -4,6 +4,7 @@ import math
 from pathlib import Path
 
 from .metadata_invariance import evaluate_metadata_invariance
+from .verifier_audit import evaluate_verifier_audit
 
 STATUSES = ('documented_good', 'documented_better', 'documented_insufficient', 'insufficient_evidence')
 
@@ -75,6 +76,13 @@ def evaluate(protocol: dict, evidence: dict) -> dict:
                 'Metadata-invariance gate failed: '
                 + metadata_result['status']
             )
+    if 'verifier_audit' in protocol:
+        audit_result = evaluate_verifier_audit(protocol, evidence)
+        result['verifier_audit'] = audit_result
+        if audit_result['status'] != 'reference_agreement':
+            if result['status'] == 'documented_good':
+                result['status'] = 'insufficient_evidence'
+            result['reasons'].append('Verifier reference audit failed: ' + audit_result['status'])
     return result
 
 
