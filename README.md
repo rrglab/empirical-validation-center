@@ -47,3 +47,11 @@ Signed evidence receipts, external replication, dataset access control, preregis
 ## License
 
 MIT. See LICENSE.
+
+## Verifier reference-control audit (optional)
+
+The Goodhart Mirage ([paper](https://arxiv.org/abs/2612.39507)) motivates auditing the grader itself, not equating its score with correct work. An optional `verifier_audit` config freezes reference cases by ID, stratum, SHA-256 and reference_success (boolean), pinned evaluator/reference revisions, optional identity bindings, explicit false-accept/reject thresholds and minimum positive/negative cases per stratum. The evidence supplies `verifier_audit` with evaluator_id (matching independent_evaluator), a distinct reference_id, the two revision strings, and observations containing id, artifact_sha256, evaluator_success (boolean). All frozen cases must match exactly; repeated artifacts within a stratum cannot inflate the control counts.
+
+The audit reports TP/FP/FN/TN, precision, recall, false-accept rate FP/(FP+TN), false-reject rate FN/(TP+FN), and false-discovery rate FP/(TP+FP), by stratum and aggregate. Undefined ratios are null. Every stratum must meet the frozen requirements individually; aggregate averages cannot hide model-specific failures. Missing/invalid controls or excessive disagreement block a positive EVC claim, preserving an already recorded negative result as observed. No gate is introduced when the protocol did not opt in.
+
+This is a bounded reference-agreement instrument, not an authenticated oracle. Matching submitted digests, revision strings, and distinct names do not prove actual source bytes, independent custody, or reference correctness. Use blinded human/domain controls, both agreement and disagreement spot audits, held-out tasks and a frozen comparison of selected candidates before interpreting optimization lift. The included tests are synthetic and do not reproduce the paper's benchmark.
